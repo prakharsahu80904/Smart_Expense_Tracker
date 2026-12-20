@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Tracker</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 40px;
+        }
+
+        header h1 {
+            font-size: 26px;
+        }
+
+        header p {
+            margin-top: 6px;
+            color: #cbd5e1;
+        }
+
+        main {
+            padding: 35px 40px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            margin-bottom: 8px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        .card p {
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            font-size: 25px;
+        }
+
+        .income {
+            color: #16a34a;
+        }
+
+        .expense {
+            color: #dc2626;
+        }
+
+        .transactions {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .transactions h2 {
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 20px;
+            }
+
+            header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Smart Expense Tracker</h1>
+        <p>Manage your money smartly</p>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <h2>Welcome to Your Dashboard!</h2>
+            <p>Track your income and expenses in one place.</p>
+        </section>
+
+        <section class="cards">
+
+            <div class="card">
+                <p>Total Balance (Sample)</p>
+                <h2>₹25,000</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Income (Sample)</p>
+                <h2 class="income">₹30,000</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Expenses (Sample)</p>
+                <h2 class="expense">₹5,000</h2>
+            </div>
+
+        </section>
+
+        <section class="transactions">
+            <h2>Recent Transactions</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Groceries</td>
+                        <td>Food</td>
+                        <td class="expense">- ₹1,500</td>
+                    </tr>
+
+                    <tr>
+                        <td>Salary</td>
+                        <td>Income</td>
+                        <td class="income">+ ₹30,000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+</body>
+</html>
