@@ -195,9 +195,47 @@ th {
     cursor: pointer;
     margin-top: 18px;
     transition: 0.3s;
+    text-decoration: none;
+    display: inline-block;
 }
 
 .add-btn:hover {
     background: #1d4ed8;
     transform: translateY(-2px);
+}
+
+/* Transaction Form */
+
+.transaction-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 550px;
+    margin-top: 20px;
+}
+
+.transaction-form label {
+    font-weight: bold;
+    color: #334155;
+}
+
+.transaction-form input,
+.transaction-form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #ffffff;
+    outline: none;
+}
+
+.transaction-form input:focus,
+.transaction-form select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #2563eb20;
+}
+
+.transaction-form button {
+    margin-top: 12px;
 }
