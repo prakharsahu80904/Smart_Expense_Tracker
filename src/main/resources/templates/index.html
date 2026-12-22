@@ -1,16 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Expense Tracker</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
-   
 </head>
 
 <body>
 
-   
 <header class="navbar">
     <div class="logo">
         <h1>Smart Expense Tracker</h1>
@@ -24,67 +23,89 @@
     </nav>
 </header>
 
+<main>
 
-    <main>
+    <section class="welcome">
 
-        <section class="welcome">
+        <a href="/transactions/add" class="add-btn">
+            + Add Transaction
+        </a>
 
-    <a href="/transactions/add" class="add-btn">
-    + Add Transaction
-</a>
+        <h2>Welcome to Your Dashboard!</h2>
+        <p>Track your income and expenses in one place.</p>
 
-            <h2>Welcome to Your Dashboard!</h2>
-            <p>Track your income and expenses in one place.</p>
-        </section>
+    </section>
 
-        <section class="cards">
+    <!-- Dynamic Dashboard Cards -->
+    <section class="cards">
 
-            <div class="card">
-                <p>Total Balance (Sample)</p>
-                <h2>₹25,000</h2>
-            </div>
+        <div class="card">
+            <p>Total Balance</p>
+            <h2 th:text="'₹' + ${totalBalance}">₹0</h2>
+        </div>
 
-            <div class="card">
-                <p>Total Income (Sample)</p>
-                <h2 class="income">₹30,000</h2>
-            </div>
+        <div class="card">
+            <p>Total Income</p>
+            <h2 class="income"
+                th:text="'₹' + ${totalIncome}">₹0</h2>
+        </div>
 
-            <div class="card">
-                <p>Total Expenses (Sample)</p>
-                <h2 class="expense">₹5,000</h2>
-            </div>
+        <div class="card">
+            <p>Total Expenses</p>
+            <h2 class="expense"
+                th:text="'₹' + ${totalExpenses}">₹0</h2>
+        </div>
 
-        </section>
+    </section>
 
-        <section class="transactions">
-            <h2>Recent Transactions</h2>
+    <!-- Recent Transactions -->
+    <section class="transactions" id="transactions">
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Title</th>
-                        <th>Category</th>
-                        <th>Amount</th>
-                    </tr>
-                </thead>
+        <h2>Recent Transactions</h2>
 
-                <tbody>
-                    <tr>
-                        <td>Groceries</td>
-                        <td>Food</td>
-                        <td class="expense">- ₹1,500</td>
-                    </tr>
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
 
-                    <tr>
-                        <td>Salary</td>
-                        <td>Income</td>
-                        <td class="income">+ ₹30,000</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+            <tbody>
 
-    </main>
+                <tr th:each="transaction : ${transactions}">
+
+                    <td th:text="${transaction.title}"></td>
+
+                    <td th:text="${transaction.category}"></td>
+
+                    <td>
+
+                        <span th:if="${transaction.type == 'INCOME'}"
+                              class="income"
+                              th:text="' + ₹' + ${transaction.amount}">
+                        </span>
+
+                        <span th:if="${transaction.type == 'EXPENSE'}"
+                              class="expense"
+                              th:text="'- ₹' + ${transaction.amount}">
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(transactions)}">
+                    <td colspan="3">No transactions found.</td>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </section>
+
+</main>
 
 </body>
 </html>

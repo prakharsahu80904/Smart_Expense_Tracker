@@ -18,45 +18,40 @@
     <section class="transactions">
         <h2>Add New Transaction</h2>
 
-        <form action="#" method="post" class="transaction-form">
+       <form th:action="@{/transactions/save}"
+      th:object="${transaction}"
+      method="post"
+      class="transaction-form">
 
             <label for="title">Transaction Title</label>
             <input type="text" id="title" name="title"
                    placeholder="e.g. Groceries" required>
 
             <label for="amount">Amount (₹)</label>
-            <input type="number"
-       id="amount"
-       name="amount"
+           <input type="number" id="amount"
+       th:field="*{amount}"
        placeholder="Enter amount"
-       min="0.01"
-       max="10000000"
-       step="0.01"
-       required>
+       min="0.01" step="0.01" required>
 
             <label for="type">Transaction Type</label>
-            <select id="type" name="type" required>
-                <option value="">Select Type</option>
-                <option value="INCOME">Income</option>
-                <option value="EXPENSE">Expense</option>
-            </select>
+            <select id="type" th:field="*{type}" required>
+    <option value="">Select Type</option>
+    <option value="INCOME">Income</option>
+    <option value="EXPENSE">Expense</option>
+</select>
 
             <label for="category">Category</label>
-            <select id="category" name="category" required>
-                <option value="">Select Category</option>
-                <option value="Food">Food</option>
-                <option value="Shopping">Shopping</option>
-                <option value="Travel">Travel</option>
-                <option value="Salary">Salary</option>
-                <option value="Other">Other</option>
-            </select>
-
+            <select id="category" th:field="*{category}" required>
+    <option value="">Select Category</option>
+    <option value="Food">Food</option>
+    <option value="Shopping">Shopping</option>
+    <option value="Travel">Travel</option>
+    <option value="Salary">Salary</option>
+    <option value="Other">Other</option>
+</select>
             <label for="date">Transaction Date</label>
-            <input type="date"
-       id="date"
-       name="date"
-       required>
-
+           <input type="date" id="date"
+       th:field="*{date}" required>
             <button type="submit" class="add-btn">
                 Save Transaction
             </button>
