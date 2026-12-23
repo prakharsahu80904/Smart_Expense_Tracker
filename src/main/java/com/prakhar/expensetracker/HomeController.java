@@ -36,6 +36,15 @@ public class HomeController {
         .max(BigDecimal::compareTo)
         .orElse(BigDecimal.ZERO);
 
+        BigDecimal lowestExpense = transactions.stream()
+        .filter(t -> "EXPENSE".equals(t.getType()))
+        .map(Transaction::getAmount)
+        .filter(amount -> amount != null)
+        .min(BigDecimal::compareTo)
+        .orElse(BigDecimal.ZERO);
+
+model.addAttribute("lowestExpense", lowestExpense);
+
 model.addAttribute("highestExpense", highestExpense);
 
         // Current Month Summary
