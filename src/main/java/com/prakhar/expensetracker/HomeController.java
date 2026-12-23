@@ -29,6 +29,15 @@ public class HomeController {
         List<Transaction> transactions =
                 transactionService.getAllTransactions();
 
+         BigDecimal highestExpense = transactions.stream()
+        .filter(t -> "EXPENSE".equals(t.getType()))
+        .map(Transaction::getAmount)
+        .filter(amount -> amount != null)
+        .max(BigDecimal::compareTo)
+        .orElse(BigDecimal.ZERO);
+
+model.addAttribute("highestExpense", highestExpense);
+
         // Current Month Summary
         LocalDate today = LocalDate.now();
 
@@ -54,6 +63,7 @@ public class HomeController {
         }
 
         model.addAttribute("transactions", transactions);
+        model.addAttribute("totalTransactions", transactions.size());
 
         model.addAttribute("totalIncome", income);
         model.addAttribute("totalExpenses", expenses);
