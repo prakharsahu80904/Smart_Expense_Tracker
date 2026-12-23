@@ -47,6 +47,22 @@ model.addAttribute("lowestExpense", lowestExpense);
 
 model.addAttribute("highestExpense", highestExpense);
 
+        long expenseCount = transactions.stream()
+        .filter(t -> "EXPENSE".equals(t.getType()))
+        .count();
+
+BigDecimal averageExpense = expenseCount > 0
+        ? transactions.stream()
+            .filter(t -> "EXPENSE".equals(t.getType()))
+            .map(Transaction::getAmount)
+            .filter(amount -> amount != null)
+            .reduce(BigDecimal.ZERO, BigDecimal::add)
+            .divide(BigDecimal.valueOf(expenseCount), 2,
+                    java.math.RoundingMode.HALF_UP)
+        : BigDecimal.ZERO;
+
+model.addAttribute("averageExpense", averageExpense);
+
         // Current Month Summary
         LocalDate today = LocalDate.now();
 
