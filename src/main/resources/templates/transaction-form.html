@@ -18,11 +18,11 @@
     <section class="transactions">
         <h2>Add New Transaction</h2>
 
-       <form th:action="@{/transactions/save}"
+      <form th:action="${transaction.id == null} ? @{/transactions/save} : @{/transactions/update/{id}(id=${transaction.id})}"
       th:object="${transaction}"
       method="post"
       class="transaction-form">
-
+      
             <label for="title">Transaction Title</label>
             <input type="text" id="title" name="title"
                    placeholder="e.g. Groceries" required>

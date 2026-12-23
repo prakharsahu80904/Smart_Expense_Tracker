@@ -239,3 +239,32 @@ th {
 .transaction-form button {
     margin-top: 12px;
 }
+.delete-btn {
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.delete-btn:hover {
+    background-color: #dc2626;
+}
+.edit-btn {
+    display: inline-block;
+    background-color: #2563eb;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+.edit-btn:hover {
+    background-color: #1d4ed8;
+}

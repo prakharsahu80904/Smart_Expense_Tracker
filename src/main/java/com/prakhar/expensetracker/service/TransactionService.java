@@ -43,4 +43,8 @@ public class TransactionService {
                 .map(Transaction::getAmount)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
+    public Transaction getTransactionById(Long id) {
+    return transactionRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Transaction not found"));
+}
 }

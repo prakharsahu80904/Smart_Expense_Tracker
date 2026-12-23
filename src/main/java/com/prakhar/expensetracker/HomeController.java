@@ -1,11 +1,15 @@
 package com.prakhar.expensetracker;
 
+import com.prakhar.expensetracker.entity.Transaction;
 import com.prakhar.expensetracker.service.TransactionService;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.List;
 
 @Controller
 public class HomeController {
@@ -22,12 +26,43 @@ public class HomeController {
         BigDecimal income = transactionService.getTotalIncome();
         BigDecimal expenses = transactionService.getTotalExpenses();
 
-        model.addAttribute("transactions",
-                transactionService.getAllTransactions());
+        List<Transaction> transactions =
+                transactionService.getAllTransactions();
+
+        // Current Month Summary
+        LocalDate today = LocalDate.now();
+
+        BigDecimal monthlyIncome = BigDecimal.ZERO;
+        BigDecimal monthlyExpenses = BigDecimal.ZERO;
+
+        for (Transaction transaction : transactions) {
+
+            if (transaction.getDate() != null
+                    && transaction.getDate().getMonth() == today.getMonth()
+                    && transaction.getDate().getYear() == today.getYear()) {
+
+                if ("INCOME".equals(transaction.getType())) {
+                    monthlyIncome =
+                            monthlyIncome.add(transaction.getAmount());
+                }
+
+                else if ("EXPENSE".equals(transaction.getType())) {
+                    monthlyExpenses =
+                            monthlyExpenses.add(transaction.getAmount());
+                }
+            }
+        }
+
+        model.addAttribute("transactions", transactions);
 
         model.addAttribute("totalIncome", income);
         model.addAttribute("totalExpenses", expenses);
         model.addAttribute("totalBalance", income.subtract(expenses));
+
+        model.addAttribute("monthlyIncome", monthlyIncome);
+        model.addAttribute("monthlyExpenses", monthlyExpenses);
+        model.addAttribute("monthlyBalance",
+                monthlyIncome.subtract(monthlyExpenses));
 
         return "index";
     }

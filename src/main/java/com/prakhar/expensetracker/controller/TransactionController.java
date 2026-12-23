@@ -37,4 +37,36 @@ public class TransactionController {
 
         return "redirect:/";
     }
+    @PostMapping("/transactions/delete/{id}")
+public String deleteTransaction(@PathVariable Long id) {
+
+    transactionService.deleteTransaction(id);
+
+    return "redirect:/";
+}
+@GetMapping("/transactions/edit/{id}")
+public String editTransaction(@PathVariable Long id, Model model) {
+
+    Transaction transaction = transactionService.getTransactionById(id);
+
+    model.addAttribute("transaction", transaction);
+
+    return "transaction-form";
+}
+
+@PostMapping("/transactions/update/{id}")
+public String updateTransaction(
+        @PathVariable Long id,
+        @Valid @ModelAttribute("transaction") Transaction transaction,
+        BindingResult result) {
+
+    if (result.hasErrors()) {
+        return "transaction-form";
+    }
+
+    transaction.setId(id);
+    transactionService.saveTransaction(transaction);
+
+    return "redirect:/";
+}
 }
