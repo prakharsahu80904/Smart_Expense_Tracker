@@ -29,45 +29,45 @@ public class HomeController {
         List<Transaction> transactions =
                 transactionService.getAllTransactions();
 
-         BigDecimal highestExpense = transactions.stream()
-        .filter(t -> "EXPENSE".equals(t.getType()))
-        .map(Transaction::getAmount)
-        .filter(amount -> amount != null)
-        .max(BigDecimal::compareTo)
-        .orElse(BigDecimal.ZERO);
+        // Highest Expense
+        BigDecimal highestExpense = transactions.stream()
+                .filter(t -> "EXPENSE".equals(t.getType()))
+                .map(Transaction::getAmount)
+                .filter(amount -> amount != null)
+                .max(BigDecimal::compareTo)
+                .orElse(BigDecimal.ZERO);
 
+        // Lowest Expense
         BigDecimal lowestExpense = transactions.stream()
-        .filter(t -> "EXPENSE".equals(t.getType()))
-        .map(Transaction::getAmount)
-        .filter(amount -> amount != null)
-        .min(BigDecimal::compareTo)
-        .orElse(BigDecimal.ZERO);
+                .filter(t -> "EXPENSE".equals(t.getType()))
+                .map(Transaction::getAmount)
+                .filter(amount -> amount != null)
+                .min(BigDecimal::compareTo)
+                .orElse(BigDecimal.ZERO);
 
-model.addAttribute("lowestExpense", lowestExpense);
+        // Average Expense
+        List<BigDecimal> expenseAmounts = transactions.stream()
+                .filter(t -> "EXPENSE".equals(t.getType()))
+                .map(Transaction::getAmount)
+                .filter(amount -> amount != null)
+                .toList();
 
-model.addAttribute("highestExpense", highestExpense);
-
-        long expenseCount = transactions.stream()
-        .filter(t -> "EXPENSE".equals(t.getType()))
-        .count();
-
-BigDecimal averageExpense = expenseCount > 0
-        ? transactions.stream()
-            .filter(t -> "EXPENSE".equals(t.getType()))
-            .map(Transaction::getAmount)
-            .filter(amount -> amount != null)
-            .reduce(BigDecimal.ZERO, BigDecimal::add)
-            .divide(BigDecimal.valueOf(expenseCount), 2,
-                    java.math.RoundingMode.HALF_UP)
-        : BigDecimal.ZERO;
-
-model.addAttribute("averageExpense", averageExpense);
+        BigDecimal averageExpense = expenseAmounts.isEmpty()
+                ? BigDecimal.ZERO
+                : expenseAmounts.stream()
+                    .reduce(BigDecimal.ZERO, BigDecimal::add)
+                    .divide(
+                        BigDecimal.valueOf(expenseAmounts.size()),
+                        2,
+                        java.math.RoundingMode.HALF_UP
+                    );
 
         // Current Month Summary
         LocalDate today = LocalDate.now();
 
         BigDecimal monthlyIncome = BigDecimal.ZERO;
         BigDecimal monthlyExpenses = BigDecimal.ZERO;
+        BigDecimal monthlyHighestExpense = BigDecimal.ZERO;
 
         for (Transaction transaction : transactions) {
 
@@ -75,18 +75,30 @@ model.addAttribute("averageExpense", averageExpense);
                     && transaction.getDate().getMonth() == today.getMonth()
                     && transaction.getDate().getYear() == today.getYear()) {
 
-                if ("INCOME".equals(transaction.getType())) {
+                if ("INCOME".equals(transaction.getType())
+                        && transaction.getAmount() != null) {
+
                     monthlyIncome =
                             monthlyIncome.add(transaction.getAmount());
                 }
 
-                else if ("EXPENSE".equals(transaction.getType())) {
+                else if ("EXPENSE".equals(transaction.getType())
+                        && transaction.getAmount() != null) {
+
                     monthlyExpenses =
                             monthlyExpenses.add(transaction.getAmount());
+
+                    if (transaction.getAmount()
+                            .compareTo(monthlyHighestExpense) > 0) {
+
+                        monthlyHighestExpense =
+                                transaction.getAmount();
+                    }
                 }
             }
         }
 
+        // Dashboard Attributes
         model.addAttribute("transactions", transactions);
         model.addAttribute("totalTransactions", transactions.size());
 
@@ -94,10 +106,17 @@ model.addAttribute("averageExpense", averageExpense);
         model.addAttribute("totalExpenses", expenses);
         model.addAttribute("totalBalance", income.subtract(expenses));
 
+        model.addAttribute("highestExpense", highestExpense);
+        model.addAttribute("lowestExpense", lowestExpense);
+        model.addAttribute("averageExpense", averageExpense);
+
         model.addAttribute("monthlyIncome", monthlyIncome);
         model.addAttribute("monthlyExpenses", monthlyExpenses);
         model.addAttribute("monthlyBalance",
                 monthlyIncome.subtract(monthlyExpenses));
+
+        model.addAttribute("monthlyHighestExpense",
+                monthlyHighestExpense);
 
         return "index";
     }
