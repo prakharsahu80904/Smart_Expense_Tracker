@@ -69,11 +69,16 @@ public class HomeController {
         BigDecimal monthlyExpenses = BigDecimal.ZERO;
         BigDecimal monthlyHighestExpense = BigDecimal.ZERO;
 
+        long monthlyTransactionCount = 0;
+
         for (Transaction transaction : transactions) {
 
             if (transaction.getDate() != null
                     && transaction.getDate().getMonth() == today.getMonth()
                     && transaction.getDate().getYear() == today.getYear()) {
+
+                // Count Current Month Transactions
+                monthlyTransactionCount++;
 
                 if ("INCOME".equals(transaction.getType())
                         && transaction.getAmount() != null) {
@@ -117,6 +122,9 @@ public class HomeController {
 
         model.addAttribute("monthlyHighestExpense",
                 monthlyHighestExpense);
+
+        model.addAttribute("monthlyTransactionCount",
+                monthlyTransactionCount);
 
         return "index";
     }
