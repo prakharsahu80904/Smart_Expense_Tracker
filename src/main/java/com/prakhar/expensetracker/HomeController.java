@@ -1,4 +1,3 @@
-
 package com.prakhar.expensetracker;
 
 import com.prakhar.expensetracker.entity.Transaction;
@@ -10,6 +9,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.DayOfWeek;
+import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 
 @Controller
@@ -72,7 +73,7 @@ public class HomeController {
 
         long monthlyTransactionCount = 0;
 
-        // Today's Expense
+        // Today's Expenses
         BigDecimal todayExpenses = BigDecimal.ZERO;
 
         for (Transaction transaction : transactions) {
@@ -119,6 +120,22 @@ public class HomeController {
             }
         }
 
+        // Weekly Expenses (Monday to Sunday)
+        LocalDate startOfWeek = today.with(
+                TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)
+        );
+
+        LocalDate endOfWeek = startOfWeek.plusDays(6);
+
+        BigDecimal weeklyExpenses = transactions.stream()
+                .filter(t -> t.getDate() != null)
+                .filter(t -> !t.getDate().isBefore(startOfWeek))
+                .filter(t -> !t.getDate().isAfter(endOfWeek))
+                .filter(t -> "EXPENSE".equals(t.getType()))
+                .map(Transaction::getAmount)
+                .filter(amount -> amount != null)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
         // Dashboard Attributes
         model.addAttribute("transactions", transactions);
         model.addAttribute("totalTransactions", transactions.size());
@@ -143,6 +160,8 @@ public class HomeController {
                 monthlyTransactionCount);
 
         model.addAttribute("todayExpenses", todayExpenses);
+
+        model.addAttribute("weeklyExpenses", weeklyExpenses);
 
         return "index";
     }
