@@ -1,3 +1,4 @@
+
 package com.prakhar.expensetracker;
 
 import com.prakhar.expensetracker.entity.Transaction;
@@ -71,13 +72,19 @@ public class HomeController {
 
         long monthlyTransactionCount = 0;
 
+        // Today's Expense
+        BigDecimal todayExpenses = BigDecimal.ZERO;
+
         for (Transaction transaction : transactions) {
 
-            if (transaction.getDate() != null
-                    && transaction.getDate().getMonth() == today.getMonth()
+            if (transaction.getDate() == null) {
+                continue;
+            }
+
+            // Current Month Transactions
+            if (transaction.getDate().getMonth() == today.getMonth()
                     && transaction.getDate().getYear() == today.getYear()) {
 
-                // Count Current Month Transactions
                 monthlyTransactionCount++;
 
                 if ("INCOME".equals(transaction.getType())
@@ -100,6 +107,15 @@ public class HomeController {
                                 transaction.getAmount();
                     }
                 }
+            }
+
+            // Today's Expenses
+            if (transaction.getDate().equals(today)
+                    && "EXPENSE".equals(transaction.getType())
+                    && transaction.getAmount() != null) {
+
+                todayExpenses =
+                        todayExpenses.add(transaction.getAmount());
             }
         }
 
@@ -125,6 +141,8 @@ public class HomeController {
 
         model.addAttribute("monthlyTransactionCount",
                 monthlyTransactionCount);
+
+        model.addAttribute("todayExpenses", todayExpenses);
 
         return "index";
     }

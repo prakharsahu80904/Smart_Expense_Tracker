@@ -104,6 +104,12 @@
                 th:text="'₹' + ${monthlyHighestExpense}">₹0</h2>
         </div>
 
+        <div class="card">
+    <p>Today's Expenses</p>
+    <h2 class="expense"
+        th:text="'₹' + ${todayExpenses}">₹0</h2>
+</div>
+
         <!-- Monthly Transaction Count -->
         <div class="card">
             <p>This Month Transactions</p>
